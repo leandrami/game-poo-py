@@ -27,7 +27,7 @@ class Heroi (Personagem):
         return self.__habilidade
     
     def exibir_detalhes(self):
-        return f"Nome: {self.get_nome()}\n Vida: {self.get_vida()} \n Nível: {self.get_nivel()}"
+        return f"{super().exibir_detalhes()}\nHabilidade: {self.get_habilidade()}\n"
         
         
         
@@ -39,6 +39,11 @@ class Inimigo(Personagem):
         
     def get_tipo (self):
         return self.__tipo
+    
+    def exibir_detalhes(self):
+        return f"{super().exibir_detalhes()}\nTipo: {self.get_tipo()}\n"
+    
+    
         
         
 heroi = Heroi (nome="Heroi", vida=100, nivel=5, habilidade="Super Força")
