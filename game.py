@@ -1,3 +1,4 @@
+import random
 # Personagem: classe mae
 # Herói:controlado pelo usuário
 # Inimigo: adversário do usuário
@@ -25,7 +26,7 @@ class Personagem:
     
     
     def atacar(self, alvo):
-        dano = self.__nivel * 2
+        dano = random.randint(self.get_nivel()*2, self.get_nivel()*4) # minimo e máximo, dano basedo no nível
         alvo.receber_ataque(dano)
         print (f"{self.get_nome()} atacou {alvo.get_nome()} e causou {dano} de dano!")   
     
@@ -46,7 +47,7 @@ class Heroi (Personagem):
         return f"{super().exibir_detalhes()}\nHabilidade: {self.get_habilidade()}\n"
     
     def ataque_especial(self, alvo):
-        dano= self.get_nivel() * 5  #Dano aumentado
+        dano= random.randint(self.get_nivel()*5, self.get_nivel()*8)  #Dano aumentado
         alvo.receber_ataque(dano)
         print(f"{self.get_nome()} usou a habilidade especial em {self.get_habilidade()} em {alvo.get_nome()} e casou {dano} de dano!")
     
@@ -93,6 +94,7 @@ class Jogo:
                 continue
 
             if self.inimigo.get_vida() > 0:
+                #inimigo ataca heroi
                 self.inimigo.atacar(self.heroi)
 
         if self.heroi.get_vida() > 0:
